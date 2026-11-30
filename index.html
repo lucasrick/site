@@ -550,6 +550,24 @@ a.ig:hover::after,a.ig:focus-visible::after{opacity:1;transform:translate(-50%,0
 /* ajustes mobile 2 */
 @media (max-width:960px){.nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}}
 @media (max-width:760px){#apresentacao .eyebrow{display:block;text-align:center;line-height:1.7}#apresentacao .eyebrow::before{display:inline-block;vertical-align:-1px;margin-right:8px}}
+/* Certificados */
+.cert-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:inherit;color:inherit;width:100%;height:100%}
+.cert-ic{width:14px;height:14px;flex:none;opacity:.75;transition:transform .2s,opacity .2s}
+.cert-btn:hover .cert-ic,.cert-btn:focus-visible .cert-ic{opacity:1;transform:translate(2px,-2px)}
+.cert-btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.award li{transition:background .2s,transform .2s}
+.award li:has(.cert-btn:hover){transform:translateY(-2px);filter:brightness(1.08)}
+.cert-hint{margin-top:14px;font-size:.85rem;opacity:.85}
+.degree .cert-link{width:auto;height:auto;margin-top:6px;font-size:.82rem;font-weight:700;color:var(--orange);display:inline-flex}
+.degree .cert-link:hover{text-decoration:underline}
+.degree .cert-link:focus-visible{outline-color:var(--orange)}
+#cert-box{position:fixed;inset:0;z-index:100;background:rgba(10,9,9,.88);display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);flex-direction:column;gap:14px}
+#cert-box.on{display:flex;animation:certin .25s ease}
+@keyframes certin{from{opacity:0}to{opacity:1}}
+#cert-box img{max-width:min(1100px,100%);max-height:calc(100svh - 120px);width:auto;height:auto;box-shadow:0 30px 70px rgba(0,0,0,.6);background:#fff}
+#cert-box p{color:#fff;font-size:.9rem;text-align:center;max-width:60ch;opacity:.85;margin:0}
+#cert-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#cert-close:hover{background:rgba(255,255,255,.26)}
 </style>
 
 <header class="top">
@@ -615,9 +633,9 @@ a.ig:hover::after,a.ig:focus-visible::after{opacity:1;transform:translate(-50%,0
         <div class="degrees">
           <h3>Formação</h3>
           <div class="degree"><b>Pós-graduação em Comunicação Empresarial</b><span>Uniasselvi · 2026</span></div>
-          <div class="degree"><b>Bacharel em Administração</b><span>UniRios · 2022</span></div>
+          <div class="degree"><b>Bacharel em Administração</b><span>UniRios · 2022</span><button type="button" class="cert-btn cert-link" data-cert="img/certificados/diploma-administracao-unirios.jpg" data-alt="Diploma de Bacharel em Administração, UniRios">Ver diploma<svg class="cert-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button></div>
           <div class="degree"><b>Curso de Gestão Pública (112h)</b><span>IFBA Paulo Afonso</span></div>
-          <div class="degree"><b>Técnico em Comércio</b><span>Colégio Carlina · 2013</span></div>
+          <div class="degree"><b>Técnico em Comércio</b><span>Colégio Carlina · 2013</span><button type="button" class="cert-btn cert-link" data-cert="img/certificados/diploma-tecnico-comercio-carlina.jpg" data-alt="Diploma de Técnico em Comércio, Colégio Estadual Carlina Barbosa de Deus">Ver diploma<svg class="cert-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button></div>
         </div>
       </div>
     </div>
@@ -676,10 +694,11 @@ a.ig:hover::after,a.ig:focus-visible::after{opacity:1;transform:translate(-50%,0
       <div>
         <h2>Prêmio Destaque do Ano, em Paulo Afonso, pela pesquisa de preferência e simpatia do público.</h2>
         <ul>
-          <li>Apresentador · 2020</li>
-          <li>Apresentador de Programa · 2023</li>
-          <li>Podcast, com o POD2 · 2023</li>
+          <li><button type="button" class="cert-btn" data-cert="img/certificados/premio-apresentador-2020.jpg" data-alt="Certificado do Prêmio Destaque do Ano 2020, categoria Apresentador">Apresentador · 2020<svg class="cert-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button></li>
+          <li><button type="button" class="cert-btn" data-cert="img/certificados/premio-apresentador-programa-2023.jpg" data-alt="Certificado do Prêmio Destaque do Ano 2023, categoria Apresentador de Programa">Apresentador de Programa · 2023<svg class="cert-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button></li>
+          <li><button type="button" class="cert-btn" data-cert="img/certificados/premio-podcast-pod2-2023.jpg" data-alt="Certificado do Prêmio Destaque do Ano 2023, categoria Podcast, POD2 com Lucas Rick e Sussu Lima">Podcast, com o POD2 · 2023<svg class="cert-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button></li>
         </ul>
+        <p class="cert-hint">Clique em cada prêmio para ver o certificado.</p>
       </div>
     </div>
   </section>
@@ -858,6 +877,16 @@ function play(){clearInterval(t);t=setInterval(function(){if(!paused)go(i+1)},50
 ds.forEach(function(d,k){d.addEventListener('click',function(){go(k);play()})});
 st.addEventListener('mouseenter',function(){paused=true});st.addEventListener('touchstart',function(){paused=true;clearTimeout(st._r);st._r=setTimeout(function(){paused=false},8000)},{passive:true});st.addEventListener('mouseleave',function(){paused=false});
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+})();
+</script>
+<div id="cert-box" role="dialog" aria-modal="true" aria-label="Certificado"><button type="button" id="cert-close" aria-label="Fechar">×</button><img alt=""><p></p></div>
+<script>
+(function(){var box=document.getElementById('cert-box'),img=box.querySelector('img'),cap=box.querySelector('p'),cl=document.getElementById('cert-close'),last=null;
+function open(b){last=b;img.src=b.dataset.cert;img.alt=b.dataset.alt;cap.textContent=b.dataset.alt;box.classList.add('on');document.body.style.overflow='hidden';cl.focus();if(window.gtag)gtag('event','abriu_certificado',{certificado:b.dataset.cert.split('/').pop()});}
+function close(){box.classList.remove('on');document.body.style.overflow='';img.removeAttribute('src');if(last)last.focus();}
+document.querySelectorAll('.cert-btn').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+cl.addEventListener('click',close);box.addEventListener('click',function(e){if(e.target===box)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
 })();
 </script>
 

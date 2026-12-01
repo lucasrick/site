@@ -615,7 +615,7 @@ a.ig:hover::after,a.ig:focus-visible::after{opacity:1;transform:translate(-50%,0
 .sv-sites{grid-template-columns:1fr 1fr 1fr;gap:8px}
 .sv-sites a{font-size:.7rem}
 }
-.sv-media.is-site img{object-position:center}@media (min-width:1100px){.sv-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.sv-ph{aspect-ratio:4/5}.sv-body{padding:16px 16px 18px}.sv-k{font-size:.64rem}.sv-t{font-size:1rem}.sv-s{font-size:.84rem}.sv-more{font-size:.84rem}}@media (min-width:761px) and (max-width:1099px){.sv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.sv-open[data-svc=palestras] .sv-ph img{object-position:72% center}.sv-open[data-svc=eventos] .sv-ph img{object-position:center top}.sv-open[data-svc=estrategia] .sv-ph img{object-position:70% center}.sv-media.is-estrategia img{object-position:70% center}</style>
+.sv-media.is-site img{object-position:center}@media (min-width:1100px){.sv-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.sv-ph{aspect-ratio:4/5}.sv-body{padding:16px 16px 18px}.sv-k{font-size:.64rem}.sv-t{font-size:1rem}.sv-s{font-size:.84rem}.sv-more{font-size:.84rem}}@media (min-width:761px) and (max-width:1099px){.sv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.sv-open[data-svc=palestras] .sv-ph img{object-position:72% center}.sv-open[data-svc=eventos] .sv-ph img{object-position:center top}.sv-open[data-svc=estrategia] .sv-ph img{object-position:70% center}.sv-media.is-estrategia img{object-position:70% center}.sv-open[data-svc=producao-conteudo] .sv-ph img{object-position:center 12%}.sv-media.is-prod img{object-position:center 15%}@media (min-width:761px){.sv-media{position:relative;min-height:480px}.sv-media img,.sv-media video{position:absolute;inset:0;min-height:0}}</style>
 
 <header class="top">
   <div class="wrap">
@@ -923,7 +923,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classLi
 var box=document.getElementById('sv-box'),med=box.querySelector('.sv-media'),k=box.querySelector('.sv-k'),h=box.querySelector('h3'),lg=box.querySelector('.sv-long'),ul=box.querySelector('ul'),port=box.querySelector('.sv-port'),cta=box.querySelector('.btn-wa'),cl=document.getElementById('sv-close'),last=null;
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 function open(id,b){var v=D[id];if(!v)return;last=b;
-med.classList.toggle('is-site',id==='sites');med.classList.toggle('is-estrategia',id==='estrategia');med.innerHTML=v.video?'<video src="'+v.video+'" poster="'+v.img+'" autoplay muted loop playsinline controls></video>':'<img src="'+v.img+'" alt="'+esc(v.t)+'">';
+med.classList.toggle('is-site',id==='sites');med.classList.toggle('is-estrategia',id==='estrategia');med.classList.toggle('is-prod',id==='producao-conteudo');med.innerHTML=v.video?'<video src="'+v.video+'" poster="'+v.img+'" autoplay muted loop playsinline controls></video>':'<img src="'+v.img+'" alt="'+esc(v.t)+'">';
 k.textContent=v.k;h.textContent=v.t;lg.textContent=v.long;ul.innerHTML=v.it.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
 port.innerHTML=v.sites.length?'<span class="sv-lbl">Sites que eu criei</span><div class="sv-sites" style="margin-top:10px">'+v.sites.map(function(x){return '<a href="https://'+x[1]+'" target="_blank" rel="noopener"><img src="'+x[2]+'" alt="Site '+esc(x[0])+'" loading="lazy">'+esc(x[0])+'<small>'+x[1]+'</small></a>'}).join('')+'</div>':'';
 cta.href=v.wa;box.classList.add('on');document.body.style.overflow='hidden';box.querySelector('.sv-dlg').scrollTop=0;cl.focus();

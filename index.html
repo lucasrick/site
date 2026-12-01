@@ -568,7 +568,54 @@ a.ig:hover::after,a.ig:focus-visible::after{opacity:1;transform:translate(-50%,0
 #cert-box p{color:#fff;font-size:.9rem;text-align:center;max-width:60ch;opacity:.85;margin:0}
 #cert-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 #cert-close:hover{background:rgba(255,255,255,.26)}
-</style>
+
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:44px}
+.sv-card{display:flex}
+.sv-open{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;width:100%;background:#fff;color:var(--on-paper);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));transition:transform .25s,box-shadow .25s}
+.sv-open:hover{transform:translateY(-4px)}
+.sv-open:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.sv-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--ink-2)}
+.sv-ph img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;transition:transform .5s}
+.sv-open:hover .sv-ph img{transform:scale(1.05)}
+.sv-body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;flex:1}
+.sv-k{font-family:var(--display);font-size:.72rem;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:.08em}
+.sv-t{font-family:var(--display);font-size:1.15rem;font-weight:600;line-height:1.25}
+.sv-s{color:var(--on-paper-muted);font-size:.93rem;line-height:1.5;flex:1}
+.sv-more{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:.9rem;color:var(--orange)}
+.sv-more svg{width:18px;height:18px;transition:transform .2s}
+.sv-open:hover .sv-more svg{transform:translateX(4px)}
+#sv-box{position:fixed;inset:0;z-index:100;background:rgba(10,9,9,.86);display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
+#sv-box.on{display:flex;animation:certin .25s ease}
+.sv-dlg{position:relative;background:var(--paper);color:var(--on-paper);width:min(1040px,100%);max-height:calc(100svh - 24px);overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.sv-media{background:var(--ink-2);min-height:100%}
+.sv-media img,.sv-media video{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;min-height:420px}
+.sv-info{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:14px}
+.sv-info h3{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:600;line-height:1.15}
+.sv-info p{color:var(--on-paper-muted);line-height:1.6}
+.sv-info ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:10px}
+.sv-info li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.95rem}
+.sv-info li::before{content:"";flex:none;width:10px;height:10px;margin-top:6px;background:var(--orange);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.sv-info .btn{align-self:flex-start;margin-top:auto}
+.sv-sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 10px}
+.sv-sites a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--on-paper);font-size:.78rem;font-weight:700;line-height:1.3}
+.sv-sites img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;box-shadow:0 6px 18px rgba(0,0,0,.14);transition:transform .2s}
+.sv-sites a:hover img{transform:translateY(-3px)}
+.sv-sites small{display:block;font-weight:600;color:var(--orange)}
+.sv-lbl{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+#sv-close{position:absolute;top:10px;right:10px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:rgba(16,15,15,.72);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#sv-close:hover{background:var(--orange)}
+@media (max-width:760px){
+.sv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.sv-body{padding:14px 14px 16px;gap:6px}
+.sv-t{font-size:.98rem}
+.sv-s{display:none}
+.sv-more{font-size:.82rem;margin-top:4px}
+.sv-dlg{grid-template-columns:1fr}
+.sv-media img,.sv-media video{min-height:0;aspect-ratio:4/3;height:auto}
+.sv-sites{grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sv-sites a{font-size:.7rem}
+}
+.sv-media.is-site img{object-position:left top}.sv-open[data-svc=sites] .sv-ph img{object-position:left top}</style>
 
 <header class="top">
   <div class="wrap">
@@ -778,36 +825,18 @@ a.ig:hover::after,a.ig:focus-visible::after{opacity:1;transform:translate(-50%,0
       <div class="sec-head">
         <div>
           <p class="eyebrow">Serviços</p>
-          <h2>Como posso ajudar a sua marca</h2>
+          <h2>O que eu faço pela sua marca</h2>
         </div>
-        <p class="muted" style="color:var(--on-paper-muted)">Do diagnóstico ao palco: estratégia para quem quer comunicar com propósito, constância e resultado.</p>
+        <p class="muted" style="color:var(--on-paper-muted)">Social media, estratégia, produção, palco, sala de aula e sites. Escolha por onde começar e clique em Saiba mais.</p>
       </div>
-      <p class="svc-hint">Passe o mouse ou toque em cada item para saber como eu trabalho.</p>
-      <div class="svc-grid">
-        <article class="svc">
-          <span class="k">Estratégia</span>
-          <h3>Estratégia de conteúdo</h3>
-          <p>Diagnóstico, posicionamento, pilares e calendário editorial. Um plano claro do que publicar, para quem e por quê.</p>
-          <ul><li><button class="chip" type="button" aria-expanded="false">Diagnóstico<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Analiso suas redes, sua comunicação atual e seus concorrentes para entender o que funciona, o que trava e onde estão as oportunidades.</span></li><li><button class="chip" type="button" aria-expanded="false">Posicionamento<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Defino com você como a sua marca quer ser percebida, para quem fala e o que a torna diferente, para que cada conteúdo reforce essa imagem.</span></li><li><button class="chip" type="button" aria-expanded="false">Planejamento editorial<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Organizo pilares, temas, formatos e frequência num calendário claro, para você publicar com constância e objetivo.</span></li></ul>
-        </article>
-        <article class="svc">
-          <span class="k">Marca</span>
-          <h3>Criação de marca de conteúdo</h3>
-          <p>Tom de voz, narrativa e identidade para marcas e profissionais que querem ser lembrados pelo que comunicam.</p>
-          <ul><li><button class="chip" type="button" aria-expanded="false">Tom de voz<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Defino como a sua marca fala: as palavras, o estilo e a personalidade que deixam a comunicação reconhecível em qualquer canal.</span></li><li><button class="chip" type="button" aria-expanded="false">Storytelling<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Transformo sua trajetória, seus bastidores e seus resultados em histórias que geram conexão e confiança.</span></li><li><button class="chip" type="button" aria-expanded="false">Narrativa de marca<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Construo a mensagem central da sua marca, de onde ela vem, no que acredita e para onde vai, para que todo conteúdo conte a mesma história.</span></li></ul>
-        </article>
-        <article class="svc">
-          <span class="k">Consultoria</span>
-          <h3>Consultoria criativa</h3>
-          <p>Acompanhamento para empresas, equipes e profissionais que já produzem, mas querem método, constância e ideias que funcionem.</p>
-          <ul><li><button class="chip" type="button" aria-expanded="false">Mentoria de equipes<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Treino e acompanho quem já produz conteúdo na sua empresa, com método e feedback, para a equipe ganhar autonomia e segurança.</span></li><li><button class="chip" type="button" aria-expanded="false">Revisão de conteúdo<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Analiso o que já foi publicado ou está para sair e indico ajustes de mensagem, formato e estratégia para melhorar o resultado.</span></li><li><button class="chip" type="button" aria-expanded="false">Processos<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Organizo o fluxo de produção, da ideia à publicação, com papéis, prazos e rotinas que tornam a comunicação sustentável.</span></li></ul>
-        </article>
-        <article class="svc">
-          <span class="k">Palco</span>
-          <h3>Palestras e formações</h3>
-          <p>Conteúdo, storytelling, comunicação e gestão para empresas, faculdades e escolas, com a linguagem certa para cada público.</p>
-          <ul><li><button class="chip" type="button" aria-expanded="false">Palestras<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Levo para eventos, empresas e instituições temas como conteúdo, storytelling, comunicação e gestão, com linguagem adaptada a cada público.</span></li><li><button class="chip" type="button" aria-expanded="false">Oficinas<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Encontros práticos em que os participantes planejam, gravam e criam junto comigo, saindo com algo pronto para aplicar.</span></li><li><button class="chip" type="button" aria-expanded="false">Treinamentos<span class="plus" aria-hidden="true">+</span></button><span class="tip" role="tooltip">Capacitações sob medida para equipes, pensadas para a realidade e os objetivos da sua organização.</span></li></ul>
-        </article>
+      <div class="sv-grid">
+<article class="sv-card"><button type="button" class="sv-open" data-svc="social-media" aria-label="Saiba mais sobre Social media"><span class="sv-ph"><img src="img/servicos/social-media.jpg" alt="" loading="lazy"></span><span class="sv-body"><span class="sv-k">Redes sociais</span><span class="sv-t">Social media</span><span class="sv-s">Gestão das suas redes com planejamento, constância e acompanhamento de resultados.</span><span class="sv-more">Saiba mais<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></span></button></article>
+<article class="sv-card"><button type="button" class="sv-open" data-svc="estrategia" aria-label="Saiba mais sobre Estrategista de conteúdo"><span class="sv-ph"><img src="img/servicos/estrategia.jpg" alt="" loading="lazy"></span><span class="sv-body"><span class="sv-k">Estratégia</span><span class="sv-t">Estrategista de conteúdo</span><span class="sv-s">Diagnóstico, posicionamento e plano editorial para a sua marca comunicar com propósito.</span><span class="sv-more">Saiba mais<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></span></button></article>
+<article class="sv-card"><button type="button" class="sv-open" data-svc="consultoria" aria-label="Saiba mais sobre Consultor criativo"><span class="sv-ph"><img src="img/servicos/consultoria.jpg" alt="" loading="lazy"></span><span class="sv-body"><span class="sv-k">Consultoria</span><span class="sv-t">Consultor criativo</span><span class="sv-s">Acompanhamento para quem já produz, mas quer método, constância e ideias que funcionem.</span><span class="sv-more">Saiba mais<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></span></button></article>
+<article class="sv-card"><button type="button" class="sv-open" data-svc="producao-conteudo" aria-label="Saiba mais sobre Produtor de conteúdo"><span class="sv-ph"><img src="img/servicos/producao-conteudo.jpg" alt="" loading="lazy"></span><span class="sv-body"><span class="sv-k">Produção</span><span class="sv-t">Produtor de conteúdo</span><span class="sv-s">Roteiro, gravação e edição de vídeos e fotos que mostram a sua marca em ação.</span><span class="sv-more">Saiba mais<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></span></button></article>
+<article class="sv-card"><button type="button" class="sv-open" data-svc="eventos" aria-label="Saiba mais sobre Produtor de ações, campanhas e eventos"><span class="sv-ph"><img src="img/servicos/eventos.jpg" alt="" loading="lazy"></span><span class="sv-body"><span class="sv-k">Ações e eventos</span><span class="sv-t">Produtor de ações, campanhas e eventos</span><span class="sv-s">Do conceito à execução: campanhas, ativações e eventos que geram conversa.</span><span class="sv-more">Saiba mais<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></span></button></article>
+<article class="sv-card"><button type="button" class="sv-open" data-svc="palestras" aria-label="Saiba mais sobre Palestrante e educador"><span class="sv-ph"><img src="img/servicos/palestras.jpg" alt="" loading="lazy"></span><span class="sv-body"><span class="sv-k">Formação</span><span class="sv-t">Palestrante e educador</span><span class="sv-s">Palestras, oficinas e formações sobre conteúdo, comunicação e gestão.</span><span class="sv-more">Saiba mais<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></span></button></article>
+<article class="sv-card"><button type="button" class="sv-open" data-svc="sites" aria-label="Saiba mais sobre Criador de sites"><span class="sv-ph"><img src="img/sites/lucasrick.jpg" alt="" loading="lazy"></span><span class="sv-body"><span class="sv-k">Sites</span><span class="sv-t">Criador de sites</span><span class="sv-s">Sites profissionais, com domínio próprio, versão para celular e painel de métricas.</span><span class="sv-more">Saiba mais<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></span></button></article>
       </div>
     </div>
   </section>
@@ -885,6 +914,23 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)play();
 function open(b){last=b;img.src=b.dataset.cert;img.alt=b.dataset.alt;cap.textContent=b.dataset.alt;box.classList.add('on');document.body.style.overflow='hidden';cl.focus();if(window.gtag)gtag('event','abriu_certificado',{certificado:b.dataset.cert.split('/').pop()});}
 function close(){box.classList.remove('on');document.body.style.overflow='';img.removeAttribute('src');if(last)last.focus();}
 document.querySelectorAll('.cert-btn').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+cl.addEventListener('click',close);box.addEventListener('click',function(e){if(e.target===box)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+})();
+</script>
+<div id="sv-box" role="dialog" aria-modal="true" aria-labelledby="sv-title"><div class="sv-dlg"><button type="button" id="sv-close" aria-label="Fechar">×</button><div class="sv-media"></div><div class="sv-info"><span class="sv-k"></span><h3 id="sv-title"></h3><p class="sv-long"></p><span class="sv-lbl">O que eu entrego</span><ul></ul><div class="sv-port"></div><a class="btn btn-wa" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.96 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>Quero esse serviço</a></div></div></div>
+<script>
+(function(){var D={"social-media": {"k": "Redes sociais", "t": "Social media", "img": "img/servicos/social-media.jpg", "video": "", "long": "Cuido do dia a dia das suas redes para que elas trabalhem a favor da sua marca. Planejo o mês, crio as legendas e organizo as publicações, sempre com um objetivo claro por trás de cada post.", "it": ["Planejamento mensal e calendário de postagens", "Legendas, roteiros e direção das artes", "Organização do perfil, destaques e bio", "Acompanhamento de métricas e ajustes de rota"], "wa": "https://wa.me/5575992114954?text=Ol%C3%A1%2C%20Lucas%21%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20social%20media.", "sites": []}, "estrategia": {"k": "Estratégia", "t": "Estrategista de conteúdo", "img": "img/servicos/estrategia.jpg", "video": "", "long": "Antes de produzir, é preciso saber o que dizer, para quem e por quê. Analiso a sua comunicação, defino o posicionamento e transformo tudo num plano claro, com tom de voz e narrativa próprios.", "it": ["Diagnóstico das redes e da comunicação atual", "Posicionamento e público", "Pilares e planejamento editorial", "Tom de voz, storytelling e narrativa de marca"], "wa": "https://wa.me/5575992114954?text=Ol%C3%A1%2C%20Lucas%21%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20estrategista%20de%20conte%C3%BAdo.", "sites": []}, "consultoria": {"k": "Consultoria", "t": "Consultor criativo", "img": "img/servicos/consultoria.jpg", "video": "", "long": "Para empresas, equipes e profissionais que já colocam a mão na massa e querem dar um salto. Entro como parceiro estratégico, revisando, orientando e organizando processos para a comunicação render mais.", "it": ["Mentoria para equipes de comunicação", "Revisão de conteúdos e campanhas", "Organização de processos e fluxo de produção", "Ideias e conceitos criativos para ações"], "wa": "https://wa.me/5575992114954?text=Ol%C3%A1%2C%20Lucas%21%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20consultor%20criativo.", "sites": []}, "producao-conteudo": {"k": "Produção", "t": "Produtor de conteúdo", "img": "img/servicos/producao-conteudo.jpg", "video": "", "long": "Da ideia ao vídeo pronto. Crio roteiros, gravo, dirijo e edito conteúdos para Reels, Stories e institucionais, com linguagem de rede social e cuidado com a identidade da marca.", "it": ["Roteiros para Reels, Stories e vídeos institucionais", "Captação de vídeo e foto", "Edição pensada para cada rede", "Cobertura de bastidores e eventos"], "wa": "https://wa.me/5575992114954?text=Ol%C3%A1%2C%20Lucas%21%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20produtor%20de%20conte%C3%BAdo.", "sites": []}, "eventos": {"k": "Ações e eventos", "t": "Produtor de ações, campanhas e eventos", "img": "img/servicos/eventos.jpg", "video": "", "long": "Planejo e produzo campanhas, ativações e eventos de ponta a ponta, com olhar estratégico e experiência de palco. Também atuo como apresentador e mestre de cerimônias.", "it": ["Conceito e planejamento de campanhas", "Produção executiva de ações e eventos", "Apresentação e cerimonial", "Cobertura e conteúdo para as redes"], "wa": "https://wa.me/5575992114954?text=Ol%C3%A1%2C%20Lucas%21%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20produtor%20de%20a%C3%A7%C3%B5es%2C%20campanhas%20e%20eventos.", "sites": []}, "palestras": {"k": "Formação", "t": "Palestrante e educador", "img": "img/servicos/palestras.jpg", "video": "", "long": "Levo para empresas, faculdades, escolas e instituições temas como conteúdo, storytelling, comunicação e gestão, com metodologia ativa e linguagem adaptada a cada público.", "it": ["Palestras para eventos e instituições", "Oficinas práticas de conteúdo e mídias digitais", "Formações e treinamentos para equipes", "Formações para educadores e estudantes"], "wa": "https://wa.me/5575992114954?text=Ol%C3%A1%2C%20Lucas%21%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20palestrante%20e%20educador.", "sites": []}, "sites": {"k": "Sites", "t": "Criador de sites", "img": "img/sites/lucasrick.jpg", "video": "", "long": "Crio sites com a cara da sua marca, rápidos e fáceis de atualizar. Cuido do texto, do visual, do domínio e da publicação, e entrego um painel mensal com visitas, origem e cliques.", "it": ["Site com domínio próprio (www.suamarca.com.br)", "Versão pensada para o celular", "Botão de WhatsApp e links das redes", "Painel de métricas com relatório mensal por e-mail"], "wa": "https://wa.me/5575992114954?text=Ol%C3%A1%2C%20Lucas%21%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20cria%C3%A7%C3%A3o%20de%20sites.", "sites": [["Lucas Rick", "www.lucasrick.com.br", "img/sites/lucasrick.jpg"], ["Agência de Notícias Jovem Conecta", "www.jovemconecta.com.br", "img/sites/jovemconecta.jpg"], ["Instituto Mulungu", "www.mulungu.org.br", "img/sites/mulungu.jpg"]]}};
+var box=document.getElementById('sv-box'),med=box.querySelector('.sv-media'),k=box.querySelector('.sv-k'),h=box.querySelector('h3'),lg=box.querySelector('.sv-long'),ul=box.querySelector('ul'),port=box.querySelector('.sv-port'),cta=box.querySelector('.btn-wa'),cl=document.getElementById('sv-close'),last=null;
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function open(id,b){var v=D[id];if(!v)return;last=b;
+med.classList.toggle('is-site',id==='sites');med.innerHTML=v.video?'<video src="'+v.video+'" poster="'+v.img+'" autoplay muted loop playsinline controls></video>':'<img src="'+v.img+'" alt="'+esc(v.t)+'">';
+k.textContent=v.k;h.textContent=v.t;lg.textContent=v.long;ul.innerHTML=v.it.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+port.innerHTML=v.sites.length?'<span class="sv-lbl">Sites que eu criei</span><div class="sv-sites" style="margin-top:10px">'+v.sites.map(function(x){return '<a href="https://'+x[1]+'" target="_blank" rel="noopener"><img src="'+x[2]+'" alt="Site '+esc(x[0])+'" loading="lazy">'+esc(x[0])+'<small>'+x[1]+'</small></a>'}).join('')+'</div>':'';
+cta.href=v.wa;box.classList.add('on');document.body.style.overflow='hidden';box.querySelector('.sv-dlg').scrollTop=0;cl.focus();
+if(window.gtag)gtag('event','abriu_servico',{servico:v.t});}
+function close(){box.classList.remove('on');document.body.style.overflow='';med.innerHTML='';if(last)last.focus();}
+document.querySelectorAll('.sv-open').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.svc,b)})});
 cl.addEventListener('click',close);box.addEventListener('click',function(e){if(e.target===box)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
 })();
